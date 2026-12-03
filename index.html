@@ -253,6 +253,7 @@ footer.site .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:
 
 <script>
 const SCENES = {
+  krampus: `<svg viewBox="0 0 400 250" role="img" aria-label="Illustration: a pair of little boots by the door filled with candy and a bundle of twigs, a plate of cookies, and a horned mask hanging on a hook" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#F6E1DF"/><use href="#sparkle" x="40" y="40" width="10" height="10"/><use href="#sparkle" x="360" y="34" width="12" height="12"/><use href="#sparkle" x="300" y="110" width="7" height="7"/><rect x="40" y="20" width="120" height="180" rx="4" fill="#C17D58"/><rect x="52" y="32" width="96" height="70" rx="3" fill="#B06E4B"/><rect x="52" y="112" width="96" height="76" rx="3" fill="#B06E4B"/><circle cx="140" cy="116" r="5" fill="#D3A84A"/><path d="M58 52 l84 0" stroke="#8FA672" stroke-width="0"/><g transform="translate(100 36)"><circle r="16" fill="none" stroke="#5F7144" stroke-width="6"/><circle cx="0" cy="16" r="3.5" fill="#B5626B"/><circle cx="-6" cy="17" r="3.5" fill="#B5626B"/><circle cx="6" cy="17" r="3.5" fill="#B5626B"/></g><rect x="0" y="200" width="400" height="50" fill="#E8CFAE"/><rect x="0" y="196" width="400" height="6" fill="#D9B88E"/><circle cx="232" cy="52" r="3" fill="#8C7A5E"/><path d="M214 66 q18-14 36 0 v24 q-18 18-36 0z" fill="#6B4A3A"/><path d="M216 68 q-10-22 -2-34 q2 16 10 24z M248 68 q10-22 2-34 q-2 16 -10 24z" fill="#F5EBCF" stroke="#C9A97F"/><circle cx="224" cy="78" r="3.5" fill="#F5D88A"/><circle cx="240" cy="78" r="3.5" fill="#F5D88A"/><path d="M226 92 q6 4 12 0" stroke="#F4C9CB" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M232 55 v11" stroke="#8C7A5E" stroke-width="1.5"/><g><path d="M190 200 v-40 h22 v28 h16 q6 0 6 6 v6z" fill="#5F7144"/><path d="M236 200 v-40 h22 v28 h16 q6 0 6 6 v6z" fill="#B9A9CC"/><rect x="188" y="156" width="26" height="6" rx="2" fill="#46552F"/><rect x="234" y="156" width="26" height="6" rx="2" fill="#9C8CB4"/></g><path d="M196 158 l2-22 M201 158 l4-24 M206 158 l7-20" stroke="#8C6A4E" stroke-width="1.8" stroke-linecap="round"/><path d="M194 146 h18" stroke="#B5626B" stroke-width="3"/><path d="M248 158 v-18 a5 5 0 0 1 10 0" fill="none" stroke="#E2A2A6" stroke-width="4" stroke-linecap="round"/><path d="M248 150 v-4 M248 144 v-3" stroke="#FFF6E2" stroke-width="4"/><circle cx="242" cy="152" r="5" fill="#D3A84A"/><ellipse cx="330" cy="192" rx="48" ry="8" fill="#FFF6E2" stroke="#E2CDA8"/><g fill="#C9965E"><ellipse cx="312" cy="182" rx="16" ry="9"/><ellipse cx="344" cy="182" rx="16" ry="9"/><ellipse cx="328" cy="170" rx="16" ry="9"/></g><g fill="#5A3A2A"><circle cx="306" cy="181" r="2"/><circle cx="316" cy="184" r="2"/><circle cx="340" cy="180" r="2"/><circle cx="350" cy="184" r="2"/><circle cx="324" cy="168" r="2"/><circle cx="333" cy="172" r="2"/></g></svg>`,
   peace: `<svg viewBox="0 0 400 250" role="img" aria-label="Illustration: a favorite rose-colored mug steaming beside a little hourglass, a candle, headphones with music notes, a face mask jar and a cannabis sprig, by an arched window at golden hour" preserveAspectRatio="xMidYMid slice">
 <defs><linearGradient id="sky5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E0D2"/><stop offset=".75" stop-color="#FBEBDD"/><stop offset="1" stop-color="#FDF3E3"/></linearGradient></defs>
 <rect width="400" height="250" fill="url(#sky5)"/>
@@ -364,6 +365,8 @@ const TOPICS = [
 ];
 
 const POSTS = [
+  {id:"cookies-krampus-blended-holidays", topic:"cannabis", title:"Cookies, Krampus, and a Big Blended Holiday", sub:"How our family does December our own way", date:"December 3, 2026", read:"6 min read", ready:true, art:"krampus",
+   excerpt:"Poofy cookies, a houseful of kids, a horned mask, and two strains that carried me from busy afternoon to quiet porch."},
   {id:"five-minute-peace", topic:"self-care", title:"Five-Minute Peace", sub:"Tiny rituals for loud days", date:"November 29, 2026", read:"6 min read", ready:true, art:"peace",
    excerpt:"You don't need a spa weekend. You need five minutes, a warm cup, and permission to sit down. Here's mine."},
   {id:"whats-on-my-nightstand", topic:"real-life", title:"What's on My Nightstand", sub:"Dungeon crawls, Krampus, and a cozier kind of December", date:"November 24, 2026", read:"7 min read", ready:true, art:"nightstand",
@@ -514,6 +517,49 @@ const VIEWS = {
         </form>
       </div>
     </div>`;
+  },
+
+  "cookies-krampus-blended-holidays"(){
+    const t = topicById("cannabis");
+    return `<div class="wrap"><article class="post">
+      <header>
+        <a class="tag" href="#${t.id}" style="text-decoration:none">${t.name}</a>
+        <h1>Cookies, Krampus, and a Big Blended Holiday</h1>
+        <p class="lede" style="margin:0;font-family:var(--display);font-style:italic">How our family does December our own way</p>
+        <span class="byline">By Autumn · December 3, 2026 · 6 min read</span>
+        ${sprig()}
+      </header>
+      <figure class="scene-fig">${SCENES.krampus}</figure>
+      <div class="prose">
+        <p>December in a big blended family is a puzzle. Whose house on which day? Who's picking up, who's dropping off, and how do we make sure every kid feels like they got a real holiday without anybody's plans getting trampled? If you've ever built a holiday schedule that looks like an air traffic control chart, I see you.</p>
+        <h2>Why we don't lean on Christmas</h2>
+        <p>Here's a little confession. Christmas itself just isn't that important in my house. Our kids belong to more than one home, and those other homes have their own Christmas plans and traditions that matter to them. Instead of fighting over the same few days, I've learned to look for traditions that live <em>outside</em> of Christmas.</p>
+        <p>That way, nobody has to choose. The kids get their Christmas wherever it happens, and they also get something special that's ours, on days nobody else is competing for. Less conflict, more magic. That's the whole goal.</p>
+        <h2>Enter Krampus</h2>
+        <p>One of my favorite of those traditions is our Krampus run. If you read my <a href="#whats-on-my-nightstand">nightstand post</a>, you know I fell hard down the Krampus rabbit hole this year. Krampus Night falls on December 5th, the eve of St. Nicholas Day, which makes it the perfect little holiday for us.</p>
+        <p>Here's how it works at our house. The older teens take turns wearing the Krampus mask and chasing the younger kids through the house and out across the yard. There is shrieking. There is giggling. There is at least one kid who insists they're not scared while hiding behind me. It's chaos in the very best way.</p>
+        <p>Then come the shoes. Before bed, the kids set their shoes out, and by morning they're filled with little presents, candy, and a small bundle of twigs, a wink at the old Krampus tradition where naughty kids got switches instead of sweets. Nobody's actually in trouble, of course. The twigs are just part of the fun.</p>
+        <p class="pull">Less conflict, more magic. That's the whole goal.</p>
+        <h2>A small kitchen victory</h2>
+        <p>Every good holiday needs cookies, and this year, I finally did it. My chocolate chip cookies came out <em>correct</em>. Nice and poofy, golden, and honestly kind of cute. After more than a few batches that spread into flat little puddles, I'm counting this as a holiday miracle.</p>
+        <h2>What got me through the day</h2>
+        <p>Getting a house this full ready for a holiday is a marathon, so here's what was in my rotation. I kept things easy with a cart during the day, so I could step out the door for a quick hit, away from the kids, and get right back to it. Then once everyone was tucked in, I switched it up for my quiet time on the porch.</p>
+        <div class="kind-list">
+          <p style="margin:0 0 .6em"><strong>Porch Notes: Pineapple Express (cart)</strong></p>
+          <p style="margin:0 0 .6em">Really great for a head change and keeping the energy up. Perfect for a long day of baking, wrangling, and holiday prep.</p>
+          <p style="margin:0 0 1.1em"><strong>Best for:</strong> Busy afternoons when there's still a lot left to do.</p>
+          <p style="margin:0 0 .6em"><strong>Porch Notes: Strawnana Slumber</strong></p>
+          <p style="margin:0 0 .6em">Great for settling out the evening on the porch before bed, after all the kids were settled in.</p>
+          <p style="margin:0"><strong>Best for:</strong> That quiet, everybody's-asleep, I-did-it moment at the end of the day. ✦</p>
+        </div>
+        <h2>Make your own traditions</h2>
+        <p>If your family is blended, or big, or complicated, or all three, here's my gentle encouragement: you don't have to squeeze everything into the same three days as everyone else. Find a date that's yours. Borrow an old tradition, invent a new one, chase your kids around the yard in a horned mask. The point isn't the calendar. It's the feeling that you belong to each other.</p>
+        <p>How does your family handle the holiday shuffle? I'd love to hear your traditions on the <a href="#contact">Say hello</a> page.</p>
+        <p class="signoff">Happy Krampus Night, and cozy holidays,<br>Autumn ✦</p>
+        <p style="font-size:.85rem;color:var(--ink-soft);margin-top:2em">This post shares personal experience, not medical advice. Cannabis content is for adults 21+. Please enjoy responsibly, away from the kids and locked up out of reach, and follow the laws where you live.</p>
+      </div>
+      <a class="back" href="#journal">← Back to the journal</a>
+    </article></div>${letterBlock()}`;
   },
 
   "five-minute-peace"(){
